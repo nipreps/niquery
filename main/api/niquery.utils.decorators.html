@@ -5,9 +5,9 @@
     <meta name="color-scheme" content="light dark"><meta name="viewport" content="width=device-width, initial-scale=1" />
 <link rel="index" title="Index" href="../genindex.html"><link rel="search" title="Search" href="../search.html"><link rel="next" title="niquery.utils.logging module" href="niquery.utils.logging.html"><link rel="prev" title="niquery.utils.attributes module" href="niquery.utils.attributes.html">
 
-    <!-- Generated with Sphinx 9.1.0 and Furo 2025.12.19 -->
-        <title>niquery.utils.decorators module - niquery 26.1.0.dev8 documentation</title>
-      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=acfd86a5" />
+    <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
+        <title>niquery.utils.decorators module - niquery 26.1.0.dev12 documentation</title>
+      <link rel="stylesheet" type="text/css" href="../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../_static/styles/furo-extensions.css?v=8dab3a3b" />
     <link rel="stylesheet" type="text/css" href="../_static/css/version-switch.css?v=45d66e8a" />
@@ -162,7 +162,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../index.html"><div class="brand">niquery 26.1.0.dev8 documentation</div></a>
+      <a href="../index.html"><div class="brand">niquery 26.1.0.dev12 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -183,14 +183,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../index.html">
     <span class="sidebar-brand-text">niquery</span>
-    <span id="version-slug" class="sidebar-brand-text">26.1.0.dev8</span>
+    <span id="version-slug" class="sidebar-brand-text">26.1.0.dev12</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">26.1.0.dev8</span>
+  <span class="sidebar-brand-text">26.1.0.dev12</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -287,11 +287,11 @@
 <dd><p>Decorator for functions that require DataLad.</p>
 <p>Checks whether DataLad and its required dependencies are available in the
 environment: if DataLad or its required system dependencies are not
-available, calling the decorated function will raise a <a class="reference external" href="https://docs.python.org/3/library/exceptions.html#RuntimeError" title="(in Python v3.14)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">RuntimeError</span></code></a>
+available, calling the decorated function will raise a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">RuntimeError</span></code></a>
 with an informative message.</p>
 <dl class="field-list simple">
 <dt class="field-odd">Parameters<span class="colon">:</span></dt>
-<dd class="field-odd"><p><strong>func</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Callable</span></code></a>) – The function to be decorated. This function should depend on DataLad
+<dd class="field-odd"><p><strong>func</strong> (<a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Callable</span></code></a>) – The function to be decorated. This function should depend on DataLad
 being installed and the <code class="docutils literal notranslate"><span class="pre">git</span></code> and <code class="docutils literal notranslate"><span class="pre">git-annex</span></code> system tools being
 available.</p>
 </dd>
@@ -299,16 +299,16 @@ available.</p>
 <dd class="field-even"><p>The wrapped function, which will only execute if DataLad is available.</p>
 </dd>
 <dt class="field-odd">Return type<span class="colon">:</span></dt>
-<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Callable</span></code></a></p>
+<dd class="field-odd"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Callable</span></code></a></p>
 </dd>
 <dt class="field-even">Raises<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/exceptions.html#RuntimeError" title="(in Python v3.14)"><strong>RuntimeError</strong></a> – If DataLad or its dependencies are not available when the decorated
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><strong>RuntimeError</strong></a> – If DataLad or its dependencies are not available when the decorated
     function is called.</p>
 </dd>
 </dl>
 <p class="rubric">Examples</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@require_datalad</span>
-<span class="k">def</span> <span class="nf">my_function</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">my_function</span><span class="p">(</span><span class="o">...</span><span class="p">):</span>
     <span class="o">...</span>
 </pre></div>
 </div>
@@ -323,7 +323,7 @@ available.</p>
 <span class="sig-prename descclassname"><span class="pre">niquery.utils.decorators.</span></span><span class="sig-name descname"><span class="pre">require_datalad_click</span></span><span class="sig-paren">(</span><em class="sig-param"><span class="n"><span class="pre">func</span></span><span class="p"><span class="pre">:</span></span><span class="w"> </span><span class="n"><span class="pre">F</span></span></em><span class="sig-paren">)</span> <span class="sig-return"><span class="sig-return-icon">&#x2192;</span> <span class="sig-return-typehint"><span class="pre">F</span></span></span><a class="reference internal" href="../_modules/niquery/utils/decorators.html#require_datalad_click"><span class="viewcode-link"><span class="pre">[source]</span></span></a><a class="headerlink" href="#niquery.utils.decorators.require_datalad_click" title="Link to this definition">¶</a></dt>
 <dd><p>Decorator for click command functions that require DataLad.</p>
 <p>If DataLad or its required system dependencies are not available, calling
-the decorated function will raise a <a class="reference external" href="https://docs.python.org/3/library/exceptions.html#RuntimeError" title="(in Python v3.14)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">RuntimeError</span></code></a> with an informative
+the decorated function will raise a <a class="reference external" href="https://docs.python.org/3/builtins/exceptions.html#RuntimeError" title="(in Python v3.15)"><code class="xref py py-exc docutils literal notranslate"><span class="pre">RuntimeError</span></code></a> with an informative
 message.</p>
 <p>Checks whether DataLad and its required dependencies are available in the
 environment: if DataLad or its required system dependencies are not
@@ -335,7 +335,7 @@ message.</p>
 is available.</p>
 </dd>
 <dt class="field-even">Return type<span class="colon">:</span></dt>
-<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.14)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Callable</span></code></a></p>
+<dd class="field-even"><p><a class="reference external" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable" title="(in Python v3.15)"><code class="xref py py-obj docutils literal notranslate"><span class="pre">Callable</span></code></a></p>
 </dd>
 <dt class="field-odd">Raises<span class="colon">:</span></dt>
 <dd class="field-odd"><p><strong>ClickException</strong> – If DataLad or its dependencies are not available.</p>
@@ -344,7 +344,7 @@ is available.</p>
 <p class="rubric">Examples</p>
 <div class="highlight-python notranslate"><div class="highlight"><pre><span></span><span class="nd">@click</span><span class="o">.</span><span class="n">command</span><span class="p">()</span>
 <span class="nd">@require_datalad_click</span>
-<span class="k">def</span> <span class="nf">my_command</span><span class="p">():</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">my_command</span><span class="p">():</span>
     <span class="o">...</span>
 </pre></div>
 </div>
@@ -425,7 +425,7 @@ is available.</p>
       
     </aside>
   </div>
-</div><script src="../_static/documentation_options.js?v=b99f0c53"></script>
+</div><script src="../_static/documentation_options.js?v=ee36878a"></script>
     <script src="../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../_static/scripts/furo.js?v=46bd48cc"></script>
