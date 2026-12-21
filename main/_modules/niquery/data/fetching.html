@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>niquery.data.fetching - niquery 26.1.0.dev50 documentation</title>
+        <title>niquery.data.fetching - niquery 26.1.0.dev53 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">niquery 26.1.0.dev50 documentation</div></a>
+      <a href="../../../index.html"><div class="brand">niquery 26.1.0.dev53 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,14 +182,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
     <span class="sidebar-brand-text">niquery</span>
-    <span id="version-slug" class="sidebar-brand-text">26.1.0.dev50</span>
+    <span id="version-slug" class="sidebar-brand-text">26.1.0.dev53</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">26.1.0.dev50</span>
+  <span class="sidebar-brand-text">26.1.0.dev53</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -296,6 +296,9 @@
 <span class="c1">#     https://www.nipreps.org/community/licensing/</span>
 <span class="c1">#</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datalad.api</span><span class="w"> </span><span class="kn">import</span> <span class="n">Dataset</span>  <span class="c1"># type: ignore[import-untyped]</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">datalad.support.exceptions</span><span class="w"> </span><span class="kn">import</span> <span class="n">IncompleteResultsError</span>  <span class="c1"># type: ignore[import-untyped]</span>
 
@@ -307,7 +310,9 @@
 <div class="viewcode-block" id="fetch_datalad_remote_files">
 <a class="viewcode-back" href="../../../api/niquery.data.fetching.html#niquery.data.fetching.fetch_datalad_remote_files">[docs]</a>
 <span class="nd">@require_datalad</span>
-<span class="k">def</span><span class="w"> </span><span class="nf">fetch_datalad_remote_files</span><span class="p">(</span><span class="n">df</span><span class="p">,</span> <span class="n">out_dirname</span><span class="p">,</span> <span class="n">dataset_name</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">fetch_datalad_remote_files</span><span class="p">(</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">out_dirname</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">dataset_name</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">tuple</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]],</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">list</span><span class="p">[</span><span class="nb">str</span><span class="p">]]]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Fetch files from remote DataLad datasets.</span>
 
 <span class="sd">    Downloads only the files listed in the provided DataFrame instance. The</span>
@@ -357,8 +362,10 @@
 
     <span class="c1"># Loop over remote, dataset pairs</span>
     <span class="k">for</span> <span class="p">(</span><span class="n">remote</span><span class="p">,</span> <span class="n">dataset_id</span><span class="p">),</span> <span class="n">file_list</span> <span class="ow">in</span> <span class="n">grouped</span><span class="p">:</span>
+        <span class="n">remote</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">remote</span><span class="p">)</span>
+        <span class="n">dataset_id</span> <span class="o">=</span> <span class="nb">str</span><span class="p">(</span><span class="n">dataset_id</span><span class="p">)</span>
         <span class="n">ds_url</span> <span class="o">=</span> <span class="n">REMOTES</span><span class="p">[</span><span class="n">remote</span><span class="p">][</span><span class="n">DS_TEMPLATE</span><span class="p">]</span><span class="o">.</span><span class="n">format</span><span class="p">(</span><span class="n">DATASET_ID</span><span class="o">=</span><span class="n">dataset_id</span><span class="p">)</span>
-        <span class="n">ds_path</span> <span class="o">=</span> <span class="n">aggr_ds_path</span> <span class="o">/</span> <span class="nb">str</span><span class="p">(</span><span class="n">dataset_id</span><span class="p">)</span>
+        <span class="n">ds_path</span> <span class="o">=</span> <span class="n">aggr_ds_path</span> <span class="o">/</span> <span class="n">dataset_id</span>
         <span class="k">if</span> <span class="ow">not</span> <span class="n">ds_path</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
             <span class="n">ds</span> <span class="o">=</span> <span class="n">aggr_ds</span><span class="o">.</span><span class="n">clone</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="n">ds_url</span><span class="p">,</span> <span class="n">path</span><span class="o">=</span><span class="nb">str</span><span class="p">(</span><span class="n">ds_path</span><span class="p">))</span>
         <span class="k">else</span><span class="p">:</span>
@@ -411,7 +418,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=35f8cea8"></script>
+</div><script src="../../../_static/documentation_options.js?v=020044c2"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

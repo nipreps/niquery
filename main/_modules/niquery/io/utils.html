@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>niquery.io.utils - niquery 26.1.0.dev50 documentation</title>
+        <title>niquery.io.utils - niquery 26.1.0.dev53 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">niquery 26.1.0.dev50 documentation</div></a>
+      <a href="../../../index.html"><div class="brand">niquery 26.1.0.dev53 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,14 +182,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
     <span class="sidebar-brand-text">niquery</span>
-    <span id="version-slug" class="sidebar-brand-text">26.1.0.dev50</span>
+    <span id="version-slug" class="sidebar-brand-text">26.1.0.dev53</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">26.1.0.dev50</span>
+  <span class="sidebar-brand-text">26.1.0.dev53</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -296,7 +296,9 @@
 <span class="c1">#     https://www.nipreps.org/community/licensing/</span>
 <span class="c1">#</span>
 
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">typing</span><span class="w"> </span><span class="kn">import</span> <span class="n">Any</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 
@@ -325,7 +327,9 @@
 
 <div class="viewcode-block" id="write_dataset_file_lists">
 <a class="viewcode-back" href="../../../api/niquery.io.utils.html#niquery.io.utils.write_dataset_file_lists">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">write_dataset_file_lists</span><span class="p">(</span><span class="n">file_dict</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">dirname</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_dataset_file_lists</span><span class="p">(</span>
+    <span class="n">file_dict</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]</span> <span class="o">|</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">]],</span> <span class="n">dirname</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Write each dataset&#39;s list of files to a TSV file.</span>
 
 <span class="sd">    Writes each file list as a TSV named &lt;dataset_id&gt;.tsv, and uses dict keys as</span>
@@ -354,7 +358,7 @@
 
 <div class="viewcode-block" id="write_dataset_paths">
 <a class="viewcode-back" href="../../../api/niquery.io.utils.html#niquery.io.utils.write_dataset_paths">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">write_dataset_paths</span><span class="p">(</span><span class="n">dataset_paths</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">fname</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_dataset_paths</span><span class="p">(</span><span class="n">dataset_paths</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">fname</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Write dataset tag dictionaries to a TSV file.</span>
 
 <span class="sd">    Parameters</span>
@@ -374,7 +378,7 @@
 
 <div class="viewcode-block" id="write_dataset_tags">
 <a class="viewcode-back" href="../../../api/niquery.io.utils.html#niquery.io.utils.write_dataset_tags">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">write_dataset_tags</span><span class="p">(</span><span class="n">dataset_tags</span><span class="p">:</span> <span class="nb">list</span><span class="p">,</span> <span class="n">fname</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">write_dataset_tags</span><span class="p">(</span><span class="n">dataset_tags</span><span class="p">:</span> <span class="nb">list</span><span class="p">[</span><span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">Any</span><span class="p">]],</span> <span class="n">fname</span><span class="p">:</span> <span class="n">Path</span><span class="p">,</span> <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Write dataset tag dictionaries to a TSV file.</span>
 
 <span class="sd">    Parameters</span>
@@ -422,7 +426,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=35f8cea8"></script>
+</div><script src="../../../_static/documentation_options.js?v=020044c2"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>

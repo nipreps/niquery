@@ -5,7 +5,7 @@
     <meta name="color-scheme" content="light dark"><link rel="index" title="Index" href="../../../genindex.html"><link rel="search" title="Search" href="../../../search.html">
 
     <!-- Generated with Sphinx 9.2.0 and Furo 2025.12.19 -->
-        <title>niquery.analysis.filtering - niquery 26.1.0.dev50 documentation</title>
+        <title>niquery.analysis.filtering - niquery 26.1.0.dev53 documentation</title>
       <link rel="stylesheet" type="text/css" href="../../../_static/pygments.css?v=d111a655" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo.css?v=7bdb33bb" />
     <link rel="stylesheet" type="text/css" href="../../../_static/styles/furo-extensions.css?v=8dab3a3b" />
@@ -161,7 +161,7 @@
       </label>
     </div>
     <div class="header-center">
-      <a href="../../../index.html"><div class="brand">niquery 26.1.0.dev50 documentation</div></a>
+      <a href="../../../index.html"><div class="brand">niquery 26.1.0.dev53 documentation</div></a>
     </div>
     <div class="header-right">
       <div class="theme-toggle-container theme-toggle-header">
@@ -182,14 +182,14 @@
       
       <div class="sidebar-sticky"><a class="sidebar-brand" href="../../../index.html">
     <span class="sidebar-brand-text">niquery</span>
-    <span id="version-slug" class="sidebar-brand-text">26.1.0.dev50</span>
+    <span id="version-slug" class="sidebar-brand-text">26.1.0.dev53</span>
 </a>
 
 <!-- Versions dropdown -->
 <div id="version-menu" class="version-tree">
   <ul>
   <li class="toctree-l1 has-children">
-  <span class="sidebar-brand-text">26.1.0.dev50</span>
+  <span class="sidebar-brand-text">26.1.0.dev53</span>
   <input class="toctree-checkbox" id="toctree-checkbox-v" name="toctree-checkbox-v" role="switch" type="checkbox">
   <label for="toctree-checkbox-v"><div class="visually-hidden">Toggle child pages in navigation</div><i class="icon"><svg><use href="#svg-arrow-right"></use></svg></i></label>
   <ul id="v-tags"></ul>
@@ -299,7 +299,9 @@
 <span class="kn">import</span><span class="w"> </span><span class="nn">ast</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">logging</span>
 <span class="kn">import</span><span class="w"> </span><span class="nn">re</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">collections.abc</span><span class="w"> </span><span class="kn">import</span> <span class="n">Mapping</span><span class="p">,</span> <span class="n">Sequence</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">concurrent.futures</span><span class="w"> </span><span class="kn">import</span> <span class="n">ThreadPoolExecutor</span><span class="p">,</span> <span class="n">as_completed</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">pathlib</span><span class="w"> </span><span class="kn">import</span> <span class="n">Path</span>
 
 <span class="kn">import</span><span class="w"> </span><span class="nn">pandas</span><span class="w"> </span><span class="k">as</span><span class="w"> </span><span class="nn">pd</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">tqdm</span><span class="w"> </span><span class="kn">import</span> <span class="n">tqdm</span>
@@ -323,7 +325,7 @@
 
 <div class="viewcode-block" id="filter_species_datasets">
 <a class="viewcode-back" href="../../../api/niquery.analysis.filtering.html#niquery.analysis.filtering.filter_species_datasets">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">filter_species_datasets</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">species</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">filter_species_datasets</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">species</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Filter non-relevant species data records.</span>
 
 <span class="sd">    Filters datasets whose &#39;species&#39; field does not contain one of items in</span>
@@ -333,7 +335,7 @@
 <span class="sd">    ----------</span>
 <span class="sd">    df : :obj:`~pandas.DataFrame`</span>
 <span class="sd">        Dataset records.</span>
-<span class="sd">    species : :obj:`str` or :obj:`list`</span>
+<span class="sd">    species : :obj:`str` or :obj:`Sequence`</span>
 <span class="sd">        Species to consider (case-insensitive).</span>
 
 <span class="sd">    Returns</span>
@@ -351,7 +353,7 @@
 
 <div class="viewcode-block" id="filter_modality_datasets">
 <a class="viewcode-back" href="../../../api/niquery.analysis.filtering.html#niquery.analysis.filtering.filter_modality_datasets">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">filter_modality_datasets</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">modality</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">filter_modality_datasets</span><span class="p">(</span><span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">modality</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">Series</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Filter non-relevant modality data records.</span>
 
 <span class="sd">    Filters datasets whose &#39;modalities&#39; field does not contain one of items in</span>
@@ -361,7 +363,7 @@
 <span class="sd">    ----------</span>
 <span class="sd">    df : :obj:`~pandas.DataFrame`</span>
 <span class="sd">        Dataset records.</span>
-<span class="sd">    modality : :obj:`str` or :obj:`list`</span>
+<span class="sd">    modality : :obj:`str` or :obj:`Sequence`</span>
 <span class="sd">        Modalities to consider (case-insensitive).</span>
 
 <span class="sd">    Returns</span>
@@ -386,7 +388,7 @@
 <div class="viewcode-block" id="filter_nonrelevant_datasets">
 <a class="viewcode-back" href="../../../api/niquery.analysis.filtering.html#niquery.analysis.filtering.filter_nonrelevant_datasets">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">filter_nonrelevant_datasets</span><span class="p">(</span>
-    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">species</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">,</span> <span class="n">modality</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span>
+    <span class="n">df</span><span class="p">:</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">,</span> <span class="n">species</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">modality</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">]</span>
 <span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Filter non-relevant data records.</span>
 
@@ -396,9 +398,9 @@
 <span class="sd">    ----------</span>
 <span class="sd">    df : :obj:`~pandas.DataFrame`</span>
 <span class="sd">        Dataset records.</span>
-<span class="sd">    species : :obj:`str` or :obj:`list`</span>
+<span class="sd">    species : :obj:`str` or :obj:`Sequence`</span>
 <span class="sd">        Species to consider (case-insensitive).</span>
-<span class="sd">    modality : :obj:`str` or :obj:`list`</span>
+<span class="sd">    modality : :obj:`str` or :obj:`Sequence`</span>
 <span class="sd">        Modalities to consider (case-insensitive).</span>
 
 <span class="sd">    Returns</span>
@@ -424,7 +426,7 @@
 
 <div class="viewcode-block" id="filter_modality_records">
 <a class="viewcode-back" href="../../../api/niquery.analysis.filtering.html#niquery.analysis.filtering.filter_modality_records">[docs]</a>
-<span class="k">def</span><span class="w"> </span><span class="nf">filter_modality_records</span><span class="p">(</span><span class="n">fname</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
+<span class="k">def</span><span class="w"> </span><span class="nf">filter_modality_records</span><span class="p">(</span><span class="n">fname</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Keep records where the filename matches the provided modality naming convention.</span>
 
 <span class="sd">    Following the</span>
@@ -439,7 +441,7 @@
 <span class="sd">        be inspected.</span>
 <span class="sd">    sep : :obj:`str`</span>
 <span class="sd">        Separator.</span>
-<span class="sd">    suffix : :obj:`str` or :obj:`list`</span>
+<span class="sd">    suffix : :obj:`str` or :obj:`Sequence`</span>
 <span class="sd">        Suffix of the relevant files.</span>
 
 <span class="sd">    Returns</span>
@@ -472,8 +474,8 @@
 <div class="viewcode-block" id="identify_modality_files">
 <a class="viewcode-back" href="../../../api/niquery.analysis.filtering.html#niquery.analysis.filtering.identify_modality_files">[docs]</a>
 <span class="k">def</span><span class="w"> </span><span class="nf">identify_modality_files</span><span class="p">(</span>
-    <span class="n">datasets</span><span class="p">:</span> <span class="nb">dict</span><span class="p">,</span> <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="nb">list</span><span class="p">,</span> <span class="n">max_workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span>
-<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">:</span>
+    <span class="n">datasets</span><span class="p">:</span> <span class="n">Mapping</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Path</span><span class="p">],</span> <span class="n">sep</span><span class="p">:</span> <span class="nb">str</span><span class="p">,</span> <span class="n">suffix</span><span class="p">:</span> <span class="nb">str</span> <span class="o">|</span> <span class="n">Sequence</span><span class="p">[</span><span class="nb">str</span><span class="p">],</span> <span class="n">max_workers</span><span class="p">:</span> <span class="nb">int</span> <span class="o">=</span> <span class="mi">8</span>
+<span class="p">)</span> <span class="o">-&gt;</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">str</span><span class="p">,</span> <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">]:</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Identify dataset files having a particular suffix.</span>
 
 <span class="sd">    For each dataset, and following the</span>
@@ -482,7 +484,7 @@
 
 <span class="sd">    Parameters</span>
 <span class="sd">    ----------</span>
-<span class="sd">    datasets : :obj:`dict`</span>
+<span class="sd">    datasets : :obj:`Mapping`</span>
 <span class="sd">        Dataset file information. Contains a list of datasets ids and the</span>
 <span class="sd">        corresponding delimiter-separated files containing the list of records</span>
 <span class="sd">        to be inspected.</span>
@@ -505,7 +507,7 @@
 
     <span class="k">with</span> <span class="n">ThreadPoolExecutor</span><span class="p">(</span><span class="n">max_workers</span><span class="o">=</span><span class="n">max_workers</span><span class="p">)</span> <span class="k">as</span> <span class="n">executor</span><span class="p">:</span>
         <span class="n">futures</span> <span class="o">=</span> <span class="p">{</span>
-            <span class="n">executor</span><span class="o">.</span><span class="n">submit</span><span class="p">(</span><span class="n">filter_modality_records</span><span class="p">,</span> <span class="n">val</span><span class="p">,</span> <span class="n">sep</span><span class="p">,</span> <span class="n">suffix</span><span class="p">):</span> <span class="n">key</span>
+            <span class="n">executor</span><span class="o">.</span><span class="n">submit</span><span class="p">(</span><span class="n">filter_modality_records</span><span class="p">,</span> <span class="nb">str</span><span class="p">(</span><span class="n">val</span><span class="p">),</span> <span class="n">sep</span><span class="p">,</span> <span class="n">suffix</span><span class="p">):</span> <span class="n">key</span>
             <span class="k">for</span> <span class="n">key</span><span class="p">,</span> <span class="n">val</span> <span class="ow">in</span> <span class="n">datasets</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
         <span class="p">}</span>
 
@@ -587,7 +589,7 @@
                 <span class="k">else</span> <span class="n">x</span><span class="o">.</span><span class="n">assign</span><span class="p">(</span><span class="o">**</span><span class="p">{</span><span class="n">DATASETID</span><span class="p">:</span> <span class="n">x</span><span class="o">.</span><span class="n">name</span><span class="p">})</span>
             <span class="p">),</span>
             <span class="n">include_groups</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
-        <span class="p">)</span>  <span class="c1"># type: ignore[call-arg]</span>
+        <span class="p">)</span>
         <span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="p">)</span>
 
@@ -730,7 +732,7 @@
       
     </aside>
   </div>
-</div><script src="../../../_static/documentation_options.js?v=35f8cea8"></script>
+</div><script src="../../../_static/documentation_options.js?v=020044c2"></script>
     <script src="../../../_static/doctools.js?v=fd6eb6e6"></script>
     <script src="../../../_static/sphinx_highlight.js?v=6ffebe34"></script>
     <script src="../../../_static/scripts/furo.js?v=46bd48cc"></script>
