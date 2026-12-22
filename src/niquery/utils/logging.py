@@ -66,22 +66,21 @@ def configure_logging(dirname: Path, filename: str) -> None:
 
     fmt = "%(asctime)s - %(levelname)s - %(message)s"
     datefmt = "%Y-%m-%d %H:%M:%S"
-
-    # Prepare file handler
     file_path = f"{dirname}/{file_rootname}.log"
-    file_handler = logging.FileHandler(file_path)
-    file_handler.setFormatter(logging.Formatter(fmt, datefmt=datefmt))
 
-    # Add file handler if not already attached
+    # Reuse an existing file handler for this path instead of opening it again
     if not any(
         isinstance(h, logging.FileHandler) and getattr(h, "baseFilename", "") == file_path
         for h in root.handlers
     ):
+        file_handler = logging.FileHandler(file_path)
+        file_handler.setFormatter(logging.Formatter(fmt, datefmt=datefmt))
         root.addHandler(file_handler)
 
     root.setLevel(logging.INFO)
 
-    # Only add StreamHandler if NOT running under pytest
+    # Only add StreamHandler if NOT running under pytest: streams are useful
+    # in normal CLI use, but pytest captures logs separately.
     if "PYTEST_CURRENT_TEST" not in os.environ:
         stream_handler = logging.StreamHandler()
         stream_handler.setFormatter(logging.Formatter(fmt, datefmt=datefmt))

@@ -50,6 +50,7 @@ def test_configure_logging(tmp_path, monkeypatch):
 
     # Keep original handlers to restore later (avoid side effects across test session)
     orig_handlers = logging.root.handlers[:]
+    orig_level = logging.root.level
     try:
         configure_logging(tmp_path, "run")
         # Emit a log message
@@ -68,5 +69,12 @@ def test_configure_logging(tmp_path, monkeypatch):
         if "PYTEST_CURRENT_TEST" not in os.environ:
             assert "StreamHandler" in handler_types
     finally:
-        # Restore original handlers
+        # Remove only handlers created by this test
+        for handler in logging.root.handlers[:]:
+            if handler not in orig_handlers:
+                logging.root.removeHandler(handler)
+                handler.close()
+
+        # Restore the logging state that existed before the test
         logging.root.handlers[:] = orig_handlers
+        logging.root.setLevel(orig_level)

@@ -194,6 +194,7 @@ addopts = [
 ]
 doctest_optionflags = "ALLOW_UNICODE NORMALIZE_WHITESPACE ELLIPSIS"
 xfail_strict = true
+filterwarnings = ["error"]
 log_level = "INFO"
 testpaths = [
   "test",
